@@ -1,0 +1,7 @@
+.env
+.env.*
+*.test
+*.out
+/bin/
+go.work
+go.work.sum
