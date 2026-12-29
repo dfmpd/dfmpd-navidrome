@@ -173,8 +173,23 @@ type apiResponse struct {
 		Error         *struct {
 			Code int `json:"code"`
 		} `json:"error"`
-		Song        *entity `json:"song"`
-		Album       *entity `json:"album"`
+		Song   *entity `json:"song"`
+		Album  *entity `json:"album"`
+		Artist *struct {
+			Albums []entity `json:"album"`
+		} `json:"artist"`
+		Playlist *entity `json:"playlist"`
+		Artists  *struct {
+			Index []struct {
+				Artist []entity `json:"artist"`
+			} `json:"index"`
+		} `json:"artists"`
+		AlbumList2 *struct {
+			Album []entity `json:"album"`
+		} `json:"albumList2"`
+		Playlists *struct {
+			Playlist []entity `json:"playlist"`
+		} `json:"playlists"`
 		RandomSongs *struct {
 			Song []entity `json:"song"`
 		} `json:"randomSongs"`
@@ -189,10 +204,12 @@ type apiResponse struct {
 	} `json:"subsonic-response"`
 }
 type entity struct {
-	ID      string `json:"id"`
-	Title   string `json:"title"`
-	Name    string `json:"name"`
-	Artist  string `json:"artist"`
+	Songs   []entity `json:"song"`
+	Entries []entity `json:"entry"`
+	ID      string   `json:"id"`
+	Title   string   `json:"title"`
+	Name    string   `json:"name"`
+	Artist  string   `json:"artist"`
 	Artists []struct {
 		Name string `json:"name"`
 	} `json:"artists"`

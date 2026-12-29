@@ -140,3 +140,20 @@ FoundationのSETUP.mdとtools/configure.pyを使うと、私有設定・バイ�
 実サーバーE2Eは検索・実音源のmpvデコード・操作・Lyrics・MPRISまで通過している。
 検証はnull出力。実音出力と別の実アカウント／別サーバーの組み合わせは未検証だが、
 別資格情報による分離をfixture、二つの独立インスタンスを実サーバーで検証した。
+
+## Library browsing
+
+Optional `source.children` lists artists/albums/playlists and children of
+artist/album/playlist. Results preserve server order and playlist duplicates with
+bounded paging. Core expands an album/playlist into atomic identity-only Queue
+entries; playback still resolves just before use. Remote playlist editing is not
+implemented. Existing source.browse/search remain compatible.
+
+Use a separate instance ID per account/server, even when sharing this binary.
+Core's optional credential binding injects password/api_key privately during
+initialization; public server/username settings stay in the instance config.
+See Core/docs/credentials.md and Core/docs/development-setup.md. This plugin does
+not query the host keyring itself. A credential change requires explicit reload;
+a different account must never reuse the old instance's identity namespace.
+Real-server validation currently uses multiple instances of one authorized test
+account, not multiple independent servers/accounts. No credentials are committed.

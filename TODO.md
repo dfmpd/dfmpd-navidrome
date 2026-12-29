@@ -10,3 +10,11 @@
 - [ ] Publish repository/SDK only when authorized; remove development SDK replace.
 - [ ] Hierarchical artist/album navigation, playlist editing, automatic credential renewal and reconnect remain future work.
 - [ ] Verify with additional real servers/accounts; current fixture covers separate users on the same server.
+
+## Daily-use library
+
+- [x] Artists/albums/playlists browsing and paginated children.
+- [x] Playlist duplicates and album children fixtures.
+- [x] Real-server album-to-Queue playback and multi-instance routing.
+- [ ] Real distinct accounts/servers and live populated playlist acceptance.
+- [ ] Metadata umbrella/independent FLAC Chapters contract remains pending.
