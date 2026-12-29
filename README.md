@@ -6,9 +6,8 @@ DFMPDの実験的な複合コネクタ。独立したGitリポジトリ・Go Mod
 github.com/dfmpd/dfmpd-navidrome
 ```
 
-一つの設定済みインスタンスからMetadataとArtworkを提供する。
-Source／Lyricsも同じプロセスで提供する。音声は再生直前に私有Descriptorへ解決し、Coreの汎用配信経路へ渡す。
-Navidromeへの変更・再生報告・スキャン・音声ダウンロードは行わない。
+一つの設定済みインスタンスからSourceとMetadataを提供し、Artwork／LyricsをMetadataの任意能力として同じプロセスへまとめる。音声は再生直前に私有Descriptorへ解決し、Coreの汎用配信経路へ渡す。
+Navidromeへの変更・再生報告・スキャン・音声ファイルの保存ダウンロードは行わない。元ファイル検査用のprivate Descriptorは提供する。
 
 ## 依存とビルド
 
@@ -29,7 +28,7 @@ GOWORK=off go build -o ./bin/navidrome-check ./cmd/navidrome-check
 
 `./bin/dfmpd-navidrome` は引数を取らず、SDKのstdio RPCを受け付ける。
 stdoutは通信専用。ログはstderrに限定し、生の設定・HTTPエラーを出力しない。
-識別名は `dfmpd-navidrome`、通信版は2、Metadata／Artworkカテゴリ版は各1。
+識別名は `dfmpd-navidrome`、通信版は2、Source／Metadataカテゴリ版は各1。旧Artwork/Lyricsカテゴリ宣言はホストで明示互換を持つ。
 
 ホストが `plugin.initialize` のparamsで渡す設定例:
 
@@ -62,11 +61,11 @@ Daemonではkind="connector"として登録し、有効なインスタンスをc
 ## 実装した操作
 
 - `metadata.get`: track／albumの既知IDから曲名、アーティスト、アルバム、長さ、MusicBrainz IDを取得。
-- `artwork.list`: 同じ対象のcoverArtを取得し、セッション内で不変な画像IDを返す。
-- `artwork.read`: 画像IDの指定範囲を返す。32 KiB／要求、画像全体16 MiB以内。
+- `metadata.artwork_list`: 同じ対象のcoverArtを取得し、セッション内で不変な画像IDを返す。
+- `metadata.artwork_read`: 画像IDの指定範囲を返す。32 KiB／要求、画像全体16 MiB以内。
 - `source.search` / `source.browse`: 曲の検索／一覧。offset/limit、上限50、64 KiBに収まるページへ短縮。
 - `source.resolve`: 既知曲IDを認証付きのoriginal/raw stream DescriptorとMetadataへ解決。公開キューへURLを保存しない。
-- `lyrics.get`: songLyrics v1/v2を確認し、原文・読み・翻訳を不変な文書ID付きで分割取得。
+- `metadata.lyrics_get`: songLyrics v1/v2を確認し、原文・読み・翻訳を不変な文書ID付きで分割取得。
 - `plugin.shutdown`: HTTP要求をキャンセルし、接続・画像・歌詞キャッシュを解放して終了。
 
 参照は `{instance_id,kind,id}`。別サービスIDへの変換や曲名照合は行わない。
@@ -157,3 +156,17 @@ not query the host keyring itself. A credential change requires explicit reload;
 a different account must never reuse the old instance's identity namespace.
 Real-server validation currently uses multiple instances of one authorized test
 account, not multiple independent servers/accounts. No credentials are committed.
+
+## Metadata facets and original file inspection
+
+New processes advertise Source + Metadata, with `metadata.artwork_list/read` and
+`metadata.lyrics_get` operations replacing separate category declarations. Current
+Core preserves legacy configured requirements and public media APIs explicitly.
+The diagnostic navidrome-check understands both forms.
+
+Optional source.inspect issues a private original-download descriptor, separate
+from playback Resolve. The host grants a bounded one-use resource to an independent
+FileMetadata inspector. Real Free Stuff EP verification obtained 12 chapters and
+preserved basic Source metadata; mpv chapter extraction is not used. Enhanced lyric
+main/pronunciation/translation and agents remain independent; malformed UTF-8 cue
+ranges and timings are rejected before caching. No lyrics or secrets are logged.

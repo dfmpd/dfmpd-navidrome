@@ -103,7 +103,11 @@ func Check(parent context.Context, executable string, settings navidrome.Setting
 	if e := call("plugin.initialize", protocol.Initialization{Version: protocol.Version, Settings: raw}, &caps); e != nil {
 		return result, e
 	}
-	if caps.Name != navidrome.PluginID || caps.Categories["metadata"].Version != 1 || caps.Categories["artwork"].Version != 1 || !caps.Supports("metadata.get") || !caps.Supports("artwork.list") || !caps.Supports("artwork.read") {
+	listMethod, readMethod := "metadata.artwork_list", "metadata.artwork_read"
+	if !caps.Supports(listMethod) || !caps.Supports(readMethod) {
+		listMethod, readMethod = "artwork.list", "artwork.read"
+	}
+	if caps.Name != navidrome.PluginID || caps.Categories["metadata"].Version != 1 || !caps.Supports("metadata.get") || !caps.Supports(listMethod) || !caps.Supports(readMethod) || listMethod == "artwork.list" && caps.Categories["artwork"].Version != 1 {
 		return result, errors.New("unexpected plugin capabilities")
 	}
 	var doc metadata.Document
@@ -115,7 +119,7 @@ func Check(parent context.Context, executable string, settings navidrome.Setting
 	}
 	result.Metadata = true
 	var images artwork.Listing
-	if e := call("artwork.list", artwork.Query{Subject: ref}, &images); e != nil {
+	if e := call(listMethod, artwork.Query{Subject: ref}, &images); e != nil {
 		return result, e
 	}
 	if images.Subject != ref {
@@ -127,7 +131,7 @@ func Check(parent context.Context, executable string, settings navidrome.Setting
 		var mime string
 		for {
 			var chunk artwork.Chunk
-			if e := call("artwork.read", artwork.Read{ID: images.Items[0].ID, Offset: offset, Limit: artwork.MaxChunk}, &chunk); e != nil {
+			if e := call(readMethod, artwork.Read{ID: images.Items[0].ID, Offset: offset, Limit: artwork.MaxChunk}, &chunk); e != nil {
 				return result, e
 			}
 			if chunk.ID != images.Items[0].ID || chunk.Offset != offset || total != 0 && (total != chunk.Total || mime != chunk.MIME) {

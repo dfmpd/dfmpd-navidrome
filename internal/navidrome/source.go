@@ -73,3 +73,18 @@ func (c *Client) Resolve(ctx context.Context, ref media.Reference) (source.Descr
 	}
 	return source.Descriptor{Subject: ref, Kind: "http", Location: location, Metadata: d}, nil
 }
+
+// Inspect uses the original-file endpoint, never a transcoded playback stream.
+func (c *Client) Inspect(ctx context.Context, ref media.Reference) (source.Descriptor, error) {
+	if ref.Validate() != nil || ref.Kind != "track" {
+		return source.Descriptor{}, invalid("invalid inspection subject")
+	}
+	if e := ctx.Err(); e != nil {
+		return source.Descriptor{}, e
+	}
+	location, e := c.endpoint("download", url.Values{"id": {ref.ID}})
+	if e != nil {
+		return source.Descriptor{}, e
+	}
+	return source.Descriptor{Subject: ref, Kind: "http", Location: location, Metadata: metadata.Document{Subject: ref}}, nil
+}

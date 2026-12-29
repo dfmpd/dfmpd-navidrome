@@ -32,5 +32,6 @@ func Open(ctx context.Context, raw json.RawMessage) (*protocol.Backend, error) {
 	artwork.Register(b, c)
 	source.Register(b, c)
 	lyrics.Register(b, c)
+	metadata.Unify(b)
 	return b, nil
 }

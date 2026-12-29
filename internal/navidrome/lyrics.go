@@ -118,6 +118,10 @@ func (c *Client) Lyrics(ctx context.Context, q lyrics.Query) (lyrics.Chunk, erro
 		if e != nil || len(data) > lyrics.MaxDocument {
 			return lyrics.Chunk{}, unavailable()
 		}
+		var checked lyrics.Document
+		if protocol.Decode(data, &checked) != nil {
+			return lyrics.Chunk{}, unavailable()
+		}
 		hash := sha256.Sum256(data)
 		id = hex.EncodeToString(hash[:])
 		c.mu.Lock()

@@ -17,4 +17,5 @@
 - [x] Playlist duplicates and album children fixtures.
 - [x] Real-server album-to-Queue playback and multi-instance routing.
 - [ ] Real distinct accounts/servers and live populated playlist acceptance.
-- [ ] Metadata umbrella/independent FLAC Chapters contract remains pending.
+- [x] Metadata facet declaration and explicit original-file inspection, preserving old host configuration compatibility.
+- [x] Free Stuff EP: 12 chapters from independent FileMetadata, chapter seek/refresh, actual audio backend and null E2E.
