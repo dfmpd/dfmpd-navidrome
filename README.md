@@ -170,3 +170,20 @@ FileMetadata inspector. Real Free Stuff EP verification obtained 12 chapters and
 preserved basic Source metadata; mpv chapter extraction is not used. Enhanced lyric
 main/pronunciation/translation and agents remain independent; malformed UTF-8 cue
 ranges and timings are rejected before caching. No lyrics or secrets are logged.
+
+## ファイル編集なしのアカウント登録
+
+更新したCore/SDKと本実行ファイルを使用し、実装名 `library` が登録済みなら、
+`dfmpc setup` で対話登録できる。一行指定は次のとおり。
+
+```sh
+dfmpc setup add library --id home --set server=https://music.example.invalid --set username=alice --default
+```
+
+パスワードは非表示プロンプトで受け取り、DaemonがOSキーリングへ保存する。
+自動処理は `--secret-stdin password` と `--json`、APIキーは `--form api-key` と
+`--secret-stdin api_key` を使う。新規IDで複数サーバー/ユーザーを追加可能。
+`plugin.describe_setup` (version1) は認証せず静的フォームだけを返す。
+接続確認は別の通常初期化で行い、TLS検証は維持する。
+アカウント追加にDaemon再起動は不要。保存と反映の結果は別々に返す。
+Coreの `docs/setup-flow.md` に更新手順、スナップショット保存、復旧制限を記載。

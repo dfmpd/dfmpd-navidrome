@@ -18,7 +18,7 @@ func main() {
 	}
 	ctx, done := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer done()
-	if e := protocol.Serve(ctx, os.Stdin, os.Stdout, navidrome.PluginID, navidrome.Open); e != nil {
+	if e := protocol.ServeDescribed(ctx, os.Stdin, os.Stdout, navidrome.PluginID, navidrome.Setup(), navidrome.Open); e != nil {
 		// Do not print raw transport/server errors or configuration.
 		fmt.Fprintln(os.Stderr, "Navidrome connector session ended with an error")
 		os.Exit(1)
