@@ -122,8 +122,8 @@ git diff --check
 アカウント別キャッシュ、秘密情報を含まないエラー、RPC初期化と終了を検証する。
 Core側のopt-in `TestLiveNavidromeConnector` でもホストとの互換性を検証できる。
 
-GitHubリポジトリ作成・remote登録・pushはまだ行っていない。
-ライセンスはAGPL-3.0。詳細はLICENSEを参照。
+公開リポジトリ: https://github.com/dfmpd/dfmpd-navidrome 。
+ライセンスの適用範囲は末尾のLicense節を参照。
 
 ## Lyricsと実用セットアップ
 
@@ -187,3 +187,19 @@ dfmpc setup add library --id home --set server=https://music.example.invalid --s
 接続確認は別の通常初期化で行い、TLS検証は維持する。
 アカウント追加にDaemon再起動は不要。保存と反映の結果は別々に返す。
 Coreの `docs/setup-flow.md` に更新手順、スナップショット保存、復旧制限を記載。
+
+## License
+
+DFMPD-authored software in this repository is licensed under the
+GNU Affero General Public License, version 3 or (at your option) any later
+version (`AGPL-3.0-or-later`). See [LICENSE](LICENSE) for the version 3 text.
+
+Third-party software and materials retain their own licenses. Running an
+external program does not relicense it under this repository's license.
+
+New standalone documentation is intended to use
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and must carry
+an explicit license notice. This policy does not retroactively relicense
+existing documentation; files without a separate notice retain this
+repository's existing license. Source code and code examples remain under
+`AGPL-3.0-or-later` unless explicitly stated otherwise.
