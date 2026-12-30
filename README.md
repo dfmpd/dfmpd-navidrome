@@ -17,9 +17,8 @@ Navidromeへの変更・再生報告・スキャン・音声ファイルの保�
 - OpenSubsonic/Subsonic APIを利用できるNavidromeアカウント。
 - Connector v2対応の `github.com/dfmpd/dfmpd-sdk`。
 
-新SDKは未公開のため、開発中は `replace => ../SDK` を使う。
-Coreのソースには依存しないが、現時点のビルドには隣接するSDKチェックアウトが必要。
-SDK公開後に正式バージョンを指定してreplaceを除去する。単独cloneでの再現性はその後に検証する。
+公開SDK `v0.0.0-20261230133754-df96cfdf902a` に固定し、ローカルreplaceは使わない。
+Coreや隣接SDKのソースは不要。SDKが隣接しない一時コピーでtest・race・vet・buildを確認した。
 
 ```sh
 GOWORK=off go build -o ./bin/dfmpd-navidrome ./cmd/dfmpd-navidrome
