@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 dot-1245
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // Package envfile loads development credentials without shell evaluation.
 // Production connector settings arrive through plugin.initialize instead.
 package envfile

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 dot-1245
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // Package checkrpc is a bounded diagnostic client, not a production supervisor.
 package checkrpc
 

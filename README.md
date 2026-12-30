@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+
 # dfmpd-navidrome
 
 DFMPDの実験的な複合コネクタ。独立したGitリポジトリ・Go Moduleとして管理する。
